@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(python3 -c ' *)",
+      "Bash(/c/Python314/python -c ' *)",
+      "Bash(cd \"c:\\\\Users\\\\RightHeart\\\\Desktop\\\\Pu1se\\\\pu-1-se\" && rm -f _glb_extract/*.import && rmdir _glb_extract && ls assets/trees assets/trees/textures)"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\RightHeart\\Desktop\\Pu1se\\pu-1-se\\_glb_extract"
+    ]
+  }
+}

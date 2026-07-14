@@ -1,0 +1,175 @@
+[gd_scene format=3 uid="uid://d1vpkwp4fff6r"]
+
+[ext_resource type="Script" uid="uid://crreo0sjd6iwf" path="res://scripts/world_root.gd" id="1_cg5f0"]
+[ext_resource type="Script" uid="uid://bny737ua2flta" path="res://scripts/player.gd" id="1_tjl6x"]
+[ext_resource type="Script" uid="uid://cskdbixtd4ntw" path="res://scripts/camera_rig.gd" id="2_xl1yy"]
+[ext_resource type="Texture2D" uid="uid://cu4f65o7mvoi" path="res://assets/player/Lava001_4K-PNG/Lava001_4K-PNG_Emission.png" id="3_f38oy"]
+[ext_resource type="PackedScene" uid="uid://ch6214yhiqb63" path="res://scenes/ui/HUD.tscn" id="4_7378n"]
+[ext_resource type="Shader" uid="uid://cvgg4x0n6sqc0" path="res://shaders/energy_core.gdshader" id="4_m0ivj"]
+[ext_resource type="Texture2D" uid="uid://b2shstslmhw7y" path="res://assets/player/Lava001_4K-PNG/Lava001_4K-PNG_Color.png" id="5_56i7j"]
+[ext_resource type="Script" uid="uid://highbh6ptglp" path="res://scripts/meadow_biome.gd" id="5_utf6i"]
+[ext_resource type="Texture2D" uid="uid://brtu85hotpf8k" path="res://assets/player/Lava001_4K-PNG/Lava001_4K-PNG_NormalDX.png" id="6_1aw3b"]
+[ext_resource type="Material" uid="uid://bwr0t8jij2b5g" path="res://materials/terrain_sand_rocks.tres" id="10_obw6i"]
+[ext_resource type="PackedScene" uid="uid://dxs4y7yd31p5l" path="res://assets/trees/Normal Trees.fbx" id="11_1aw3b"]
+[ext_resource type="Texture2D" uid="uid://c7xsjj01ootlt" path="res://materials/candidates/Onyx011_2K-PNG/Onyx011_2K-PNG_Color.png" id="12_h6k38"]
+[ext_resource type="Texture2D" uid="uid://yrm1aesxdua3" path="res://assets/stone/Metal005_2K-PNG/Metal005_2K-PNG_Roughness.png" id="13_h6k38"]
+[ext_resource type="Texture2D" uid="uid://c3sqycxs0ax1f" path="res://materials/candidates/Rocks019_2K-PNG/Rocks019_2K-PNG_NormalDX.png" id="13_u0e1l"]
+[ext_resource type="Texture2D" uid="uid://bdmxl7n3ueytp" path="res://assets/stone/Metal058C_2K-PNG/Metal058C_2K-PNG_Metalness.png" id="14_h6k38"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_gpve8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n25av"]
+albedo_texture = ExtResource("3_f38oy")
+emission_energy_multiplier = 2.37
+grow_amount = 8.457
+
+[sub_resource type="SphereMesh" id="SphereMesh_2a1lp"]
+material = SubResource("StandardMaterial3D_n25av")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_56i7j"]
+render_priority = -2
+shader = ExtResource("4_m0ivj")
+shader_parameter/albedo_tex = ExtResource("5_56i7j")
+shader_parameter/normal_tex = ExtResource("6_1aw3b")
+shader_parameter/emission_mask_tex = ExtResource("3_f38oy")
+shader_parameter/contrast = 2.5
+shader_parameter/saturation_boost = 0.3200000152
+shader_parameter/roughness_value = 0.3250000154375
+shader_parameter/normal_strength = 1.1450000543875
+shader_parameter/energy = 1.0
+shader_parameter/base_glow = 0.0
+shader_parameter/max_glow = 30.0
+shader_parameter/pulse_speed = 10.0
+shader_parameter/dormant_tint = Color(0.06, 0.05, 0.05, 1)
+shader_parameter/dormant_darken_amount = 0.9
+shader_parameter/glow_threshold = 0.21200001007
+shader_parameter/glow_softness = 0.10600000433648
+shader_parameter/glow_mask_contrast = 3.0
+shader_parameter/rim_power = 3.5
+shader_parameter/rim_strength = 0.35
+shader_parameter/fade_alpha = 1.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_obw6i"]
+seed = 11111
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_56i7j"]
+seed = 23456
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_1aw3b"]
+seed = 65432
+frequency = 0.004
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_m0ivj"]
+
+[sub_resource type="Sky" id="Sky_f38oy"]
+sky_material = SubResource("ProceduralSkyMaterial_m0ivj")
+process_mode = 3
+
+[sub_resource type="Environment" id="Environment_i3rsd"]
+background_mode = 2
+sky = SubResource("Sky_f38oy")
+ambient_light_source = 3
+ambient_light_color = Color(0.29586652, 0.29586652, 0.29586637, 1)
+ambient_light_sky_contribution = 0.51
+ambient_light_energy = 0.29
+glow_enabled = true
+glow_bloom = 0.34
+glow_blend_mode = 2
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.050980393, 0.05490196, 0.06666667, 1)
+fog_light_energy = 0.83
+fog_sun_scatter = 0.08
+fog_density = 1.0
+fog_aerial_perspective = 0.075
+fog_sky_affect = 0.48
+fog_depth_curve = 1.0000001
+
+[node name="TestWorld" type="Node3D" unique_id=1504165346]
+script = ExtResource("1_cg5f0")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=783672406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 3)
+script = ExtResource("1_tjl6x")
+gravity_strength = 24.0
+debug_print_disc_state = true
+magnetism_max_pull = 200.0
+magnetism_growth_rate = 1.2
+magnetism_air_turn_speed = 1.5
+air_magnetism_coyote_time = 1.0
+jump_velocity = 10.0
+pulse_decay_rate = 1.1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=859875078]
+shape = SubResource("SphereShape3D_gpve8")
+
+[node name="MeshPivot" type="Node3D" parent="Player" unique_id=499304992]
+
+[node name="SquashPivot" type="Node3D" parent="Player/MeshPivot" unique_id=49671065]
+
+[node name="RollPivot" type="Node3D" parent="Player/MeshPivot/SquashPivot" unique_id=1911092316]
+
+[node name="MeshVisual" type="Node3D" parent="Player/MeshPivot/SquashPivot/RollPivot" unique_id=2134292112]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player/MeshPivot/SquashPivot/RollPivot/MeshVisual" unique_id=1905836887]
+transform = Transform3D(-0.10125426, -0.9938827, -0.044099364, 0.19394086, -0.06319613, 0.97897553, -0.97577375, 0.0905728, 0.19915335, 0, 0, 0)
+mesh = SubResource("SphereMesh_2a1lp")
+surface_material_override/0 = SubResource("ShaderMaterial_56i7j")
+
+[node name="CameraPivot" type="Node3D" parent="Player" unique_id=182844822]
+script = ExtResource("2_xl1yy")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Player/CameraPivot" unique_id=1895326378]
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 2, 0)
+spring_length = 6.0
+
+[node name="Camera3D" type="Camera3D" parent="Player/CameraPivot/SpringArm3D" unique_id=1998725905]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1994121229]
+transform = Transform3D(0.7071068, 0.5, -0.5, 0, 0.7071068, 0.70710677, 0.7071068, -0.5, 0.5, 0, 376.62195, 0)
+light_color = Color(0.96632916, 1, 0.779916, 1)
+shadow_enabled = true
+
+[node name="HUD" parent="." unique_id=1921166857 instance=ExtResource("4_7378n")]
+player_path = NodePath("../Player")
+
+[node name="MeadowBiome" type="Node3D" parent="." unique_id=332925653]
+script = ExtResource("5_utf6i")
+render_distance = 2
+max_content_steps_per_frame = null
+resolution = 1.0
+slope_coloring_enabled = false
+content_fade_in_duration = null
+fog_color = Color(0.77166915, 0.64338017, 1, 1)
+fog_start_fraction = 0.92
+world_seed = 11111
+base_noise = SubResource("FastNoiseLite_obw6i")
+micro_noise = SubResource("FastNoiseLite_56i7j")
+forest_noise = SubResource("FastNoiseLite_1aw3b")
+tree_chance = 0.4
+forest_mask_threshold = 0.004
+forest_mask_softness = 0.1
+forest_tree_chance = 0.55
+forest_patch_frequency = 0.004
+prop_thinning_enabled = null
+prop_thin_near_chunks = null
+prop_thin_mid_chunks = null
+prop_thin_mid_factor = null
+prop_thin_far_factor = null
+terrain_material = ExtResource("10_obw6i")
+grass_place_chance = 1.8
+grass_base_color = Color(0.15170373, 0.24780053, 0.26006752, 1)
+grass_tip_glow_color = Color(0.42358288, 0.92947316, 0.89624393, 1)
+grass_gloss_color = Color(0.8509804, 0.9490196, 1, 1)
+grass_push_strength = 0.8
+grass_touch_glow_color = Color(0.8088418, 0.9730409, 0.96676964, 1)
+grass_touch_glow_strength = 25.0
+grass_touch_albedo_tint = 2.0
+tree_scene = ExtResource("11_1aw3b")
+tree_trunk_albedo_texture = ExtResource("12_h6k38")
+tree_crown_albedo_texture = ExtResource("13_u0e1l")
+tree_trunk_metallic_texture = ExtResource("13_h6k38")
+tree_crown_metallic_texture = ExtResource("14_h6k38")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=879081829]
+environment = SubResource("Environment_i3rsd")

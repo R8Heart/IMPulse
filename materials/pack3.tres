@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dljsig5qrx2c5"]
+
+[ext_resource type="Texture2D" uid="uid://dr6ogqkeqkcs4" path="res://assets/stone/Metal003_2K-PNG/Metal003_2K-PNG_Color.png" id="1_7ufuw"]
+[ext_resource type="Texture2D" uid="uid://khkgjhu2spt3" path="res://assets/stone/Metal003_2K-PNG/Metal003_2K-PNG_Roughness.png" id="2_eyl26"]
+[ext_resource type="Texture2D" uid="uid://byflmfk65qa7p" path="res://assets/stone/Metal003_2K-PNG/Metal003_2K-PNG_Metalness.png" id="3_r2tmb"]
+[ext_resource type="Texture2D" uid="uid://c03hkamkh8e3f" path="res://assets/stone/Metal003_2K-PNG/Metal003_2K-PNG_NormalGL.png" id="4_7ufuw"]
+
+[resource]
+albedo_texture = ExtResource("1_7ufuw")
+metallic_texture = ExtResource("3_r2tmb")
+roughness = 0.45
+roughness_texture = ExtResource("2_eyl26")
+normal_enabled = true
+normal_texture = ExtResource("4_7ufuw")
+clearcoat_roughness = 0.92
+clearcoat_texture = ExtResource("2_eyl26")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0

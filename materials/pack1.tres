@@ -1,0 +1,23 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://qwigoukqa76t"]
+
+[ext_resource type="Texture2D" uid="uid://c0rbn607j3105" path="res://assets/stone/Metal058C_2K-PNG/Metal058C_2K-PNG_Color.png" id="1_56otd"]
+[ext_resource type="Texture2D" uid="uid://bdmxl7n3ueytp" path="res://assets/stone/Metal058C_2K-PNG/Metal058C_2K-PNG_Metalness.png" id="2_nd3qn"]
+[ext_resource type="Texture2D" uid="uid://dymf4xjr0uyla" path="res://assets/stone/Metal058C_2K-PNG/Metal058C_2K-PNG_NormalGL.png" id="3_3x6hg"]
+[ext_resource type="Texture2D" uid="uid://clybohh4rkaw8" path="res://assets/stone/Metal058C_2K-PNG/Metal058C_2K-PNG_Roughness.png" id="4_nynua"]
+
+[resource]
+albedo_texture = ExtResource("1_56otd")
+metallic = 0.27
+metallic_specular = 0.52
+metallic_texture = ExtResource("2_nd3qn")
+roughness = 0.58
+roughness_texture = ExtResource("4_nynua")
+emission_enabled = true
+emission = Color(0.16625848, 0.11192442, 0.28267583, 1)
+emission_energy_multiplier = 1.22
+normal_enabled = true
+normal_texture = ExtResource("3_3x6hg")
+clearcoat_texture = ExtResource("2_nd3qn")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0

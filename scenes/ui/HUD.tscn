@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://ch6214yhiqb63"]
+
+[ext_resource type="Script" uid="uid://bn1x8v7dh2ahf" path="res://scripts/hud.gd" id="1"]
+[ext_resource type="Script" uid="uid://kvjcxx2kcjcb" path="res://scenes/ui/touch_joystick.gd" id="2_atyv1"]
+[ext_resource type="Script" uid="uid://cyugfpgb834a2" path="res://scenes/ui/touch_action_column.gd" id="3_6ll6g"]
+[ext_resource type="Script" uid="uid://dun16fi2f16ys" path="res://scripts/debug_stream_hud.gd" id="4_ig75s"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.12, 0.12, 0.12, 0.6)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill"]
+bg_color = Color(0.95, 0.55, 0.1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="HUD" type="CanvasLayer" unique_id=1395748645]
+script = ExtResource("1")
+
+[node name="ImpulseBarContainer" type="Control" parent="." unique_id=220145650]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -110.0
+offset_right = 340.0
+offset_bottom = -40.0
+grow_vertical = 0
+
+[node name="ImpulseLabel" type="Label" parent="ImpulseBarContainer" unique_id=167829384]
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 22.0
+text = "Импульс: 0 / 0"
+
+[node name="ImpulseBar" type="ProgressBar" parent="ImpulseBarContainer" unique_id=740971948]
+layout_mode = 0
+offset_top = 26.0
+offset_right = 300.0
+offset_bottom = 50.0
+theme_override_styles/background = SubResource("StyleBoxFlat_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fill")
+show_percentage = false
+
+[node name="TouchJoystick" type="Control" parent="." unique_id=1268464566]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_atyv1")
+
+[node name="TouchActionColumn" type="Control" parent="." unique_id=2028130890]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_6ll6g")
+
+[node name="DebugStreamLabel" type="Label" parent="." unique_id=1507128234]
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("4_ig75s")

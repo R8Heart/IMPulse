@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c145wyfxxeeps"]
+
+[ext_resource type="Script" uid="uid://bx3ia8o6h1pdq" path="res://autoload/loading_screen.gd" id="1_uo7ie"]
+
+[node name="LoadingScreen" type="Control" unique_id=1270775609]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uo7ie")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=257019662]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=862001545]
+custom_minimum_size = Vector2(300, 5)
+layout_mode = 2
+
+[node name="StatusLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1182683418]
+layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="CenterContainer/VBoxContainer" unique_id=1526761654]
+custom_minimum_size = Vector2(300, 5)
+layout_mode = 2

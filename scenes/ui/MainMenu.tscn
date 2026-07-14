@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cpwl7suglxjwv"]
+
+[ext_resource type="Script" uid="uid://cxe1rh4rr20r1" path="res://scripts/main_menu.gd" id="1"]
+[ext_resource type="Script" uid="uid://def2txd542rkf" path="res://scripts/gamepad_menu_cursor.gd" id="2"]
+
+[node name="MainMenu" type="Control" unique_id=774113490]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1458561432]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=455633591]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1894176496]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Pu1se"
+horizontal_alignment = 1
+
+[node name="NewGameButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=535632299]
+custom_minimum_size = Vector2(240, 60)
+layout_mode = 2
+text = "Новая игра"
+
+[node name="ContinueButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=2082839698]
+custom_minimum_size = Vector2(240, 60)
+layout_mode = 2
+text = "Продолжить"
+
+[node name="GamepadCursor" type="Control" parent="." unique_id=425370992]
+anchors_preset = 0
+script = ExtResource("2")

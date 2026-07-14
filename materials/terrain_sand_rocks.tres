@@ -1,0 +1,29 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bwr0t8jij2b5g"]
+
+[ext_resource type="Texture2D" uid="uid://drak55mwy5kv4" path="res://materials/candidates/Rock035_2K-PNG/Rock035_2K-PNG_NormalGL.png" id="2_cpebq"]
+[ext_resource type="Texture2D" uid="uid://vhkob7tdnq1b" path="res://materials/candidates/Onyx011_2K-PNG/Onyx011_2K-PNG_Displacement.png" id="3_0pi1o"]
+[ext_resource type="Texture2D" uid="uid://ev41n46u8get" path="res://materials/candidates/Rock058_2K-PNG/Rock058_2K-PNG_Displacement.png" id="4_qxlw5"]
+[ext_resource type="Texture2D" uid="uid://b73cb1v6smq78" path="res://materials/candidates/Metal053B_2K-PNG/Metal053B_2K-PNG_Roughness.png" id="5_0pi1o"]
+[ext_resource type="Texture2D" uid="uid://78tvpviab66t" path="res://materials/candidates/Rock035_2K-PNG/Rock035_2K-PNG_NormalDX.png" id="6_s76lt"]
+[ext_resource type="Texture2D" uid="uid://y56tv1ukm7jy" path="res://materials/candidates/Rock035_2K-PNG/Rock035_2K-PNG_Roughness.png" id="7_g78yp"]
+
+[resource]
+albedo_color = Color(0.83523905, 0.7439321, 1, 1)
+albedo_texture = ExtResource("5_0pi1o")
+metallic = 1.0
+metallic_specular = 0.53
+metallic_texture = ExtResource("4_qxlw5")
+metallic_texture_channel = 2
+roughness = 0.17
+roughness_texture = ExtResource("7_g78yp")
+roughness_texture_channel = 2
+emission_operator = 1
+emission_texture = ExtResource("5_0pi1o")
+normal_enabled = true
+normal_texture = ExtResource("6_s76lt")
+bent_normal_texture = ExtResource("2_cpebq")
+clearcoat = 0.11
+clearcoat_roughness = 0.55
+clearcoat_texture = ExtResource("3_0pi1o")
+uv1_triplanar_sharpness = 5.0982404
+uv1_world_triplanar = true
