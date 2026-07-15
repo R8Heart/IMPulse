@@ -299,6 +299,18 @@ class_name MeadowBiome
 ## а не просто "уменьшенная/увеличенная копия" друг друга.
 @export var tree_height_variance: float = 0.3
 
+@export_group("Синхронизация (шаг 1 — тест гейта по категории, черновая система)")
+## ЧЕРНОВОЙ первый шаг системы "Спящее ядро" (см. CLAUDE.md/CLAUDE_INSTRUCTIONS.md,
+## "Система синхронизации") — проверяет только саму идею: гейт видимости ПО
+## КАТЕГОРИИ поверх уже существующей дистанционной системы (LOD/visibility_range/
+## fade), как ОРТОГОНАЛЬНАЯ, независимая ось, а не замена ей. Дефолт 100.0 —
+## ничего не меняется в текущем геймплее, пока Sergio сам не понизит значение
+## в инспекторе (Play → Remote → MeadowBiome) для теста.
+@export_range(0.0, 100.0) var sync_percent: float = 100.0
+## Порог ОДНОЙ тестовой категории (трава) — простое show/hide, БЕЗ призрачного
+## материала/радиуса восприятия/тумана — те следующие шаги, см. CLAUDE.md.
+@export_range(0.0, 100.0) var grass_sync_threshold: float = 50.0
+
 # --- Данные макро-рельефа ---
 var _hill_centers: Array[Vector2] = []
 var _hill_radii: Array[float] = []
@@ -391,6 +403,13 @@ var _content_queue: Array[Dictionary] = []
 # не выполнено. Ключ по instance_id, а не по coord, — coord может переиспользоваться
 # (чанк выгрузили и загрузили заново), instance_id никогда не повторяется.
 var _chunk_content_remaining: Dictionary = {}
+
+# --- Синхронизация (шаг 1) — все живые узлы травы, для гейта sync_percent/
+# grass_sync_threshold, см. _update_grass_sync_gate(). Невалидные (чанк
+# выгружен) чистятся лениво прямо в этой функции — та же схема, что уже
+# использует _fading_chunks, отдельный код на выгрузку чанка не нужен. ---
+var _grass_nodes: Array[MultiMeshInstance3D] = []
+var _grass_synced_cache: bool = true
 
 # --- Автотуман ---
 var _managed_environment: Environment = null
@@ -492,8 +511,9 @@ func _process(delta: float) -> void:
 		_apply_safety_floor()
 	
 	_apply_world_bounds()
-	
+
 	_update_fading_chunks(delta)
+	_update_grass_sync_gate()
 
 	_streaming_update_timer += delta
 	var player_chunk: Vector2i = _world_to_chunk(_player.global_position)
@@ -1876,6 +1896,11 @@ func _process_content_queue() -> void:
 					grass_node.scale = Vector3.ONE * prop_grow_start_scale
 					chunk_node.add_child(grass_node)
 					_fading_chunks.append({"kind": "scale_grow", "node": grass_node, "elapsed": 0.0, "duration": content_fade_in_duration})
+					# Синхронизация (шаг 1) — гейт по категории, ОРТОГОНАЛЬНЫЙ
+					# дизеринг-фейду выше: .visible не трогает scale/transparency,
+					# просто скрывает/показывает узел целиком поверх них.
+					grass_node.visible = _grass_synced_cache
+					_grass_nodes.append(grass_node)
 			var t_step_ms: float = (Time.get_ticks_usec() - t_step) / 1000.0
 			if t_step_ms >= ASSEMBLE_LOG_THRESHOLD_MS:
 				print("[content-slow] kind=", task.kind, " ", t_step_ms, "ms")
@@ -2157,6 +2182,30 @@ func _update_fading_chunks(delta: float) -> void:
 			still_fading.append(entry)
 
 	_fading_chunks = still_fading
+
+## ---------------------------------------------------------------
+## СИНХРОНИЗАЦИЯ (шаг 1) — гейт видимости травы по sync_percent
+## ---------------------------------------------------------------
+## Простое show/hide, БЕЗ фейда/шейдера — проверяет саму идею категорийного
+## гейта поверх дистанционной системы (LOD/visibility_range/scale-фейд), не
+## трогая её. Список узлов чистится от невалидных (чанк выгружен) КАЖДЫЙ кадр
+## — иначе, если порог ни разу не пересечён за сессию, список рос бы
+## бесконечно, ни разу не отфильтровавшись. .visible пишется в узлы, только
+## если состояние (synced) реально изменилось с прошлого кадра.
+func _update_grass_sync_gate() -> void:
+	var synced: bool = sync_percent >= grass_sync_threshold
+	var state_changed: bool = synced != _grass_synced_cache
+	_grass_synced_cache = synced
+	if _grass_nodes.is_empty():
+		return
+	var still_alive: Array[MultiMeshInstance3D] = []
+	for node in _grass_nodes:
+		if not is_instance_valid(node):
+			continue
+		still_alive.append(node)
+		if state_changed:
+			node.visible = synced
+	_grass_nodes = still_alive
 
 func _cancel_fade_for_node(chunk_node: Node3D) -> void:
 	if _fading_chunks.is_empty():
